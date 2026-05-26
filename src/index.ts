@@ -2,6 +2,8 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { loadConfig } from "./config.js";
 import { PathGuard } from "./guard.js";
+import { registerListDirectoryTool } from "./tools/listDirectory.js";
+import { registerReadFileTool } from "./tools/readFile.js";
 
 const config = loadConfig();
 const guard = new PathGuard(config.projectRoot);
@@ -11,7 +13,9 @@ const server = new McpServer({
   version: "1.0.0",
 });
 
-// Tools and resources will be registered here in upcoming milestones
+registerListDirectoryTool(server, guard, config);
+registerReadFileTool(server, guard, config);
 
 const transport = new StdioServerTransport();
 await server.connect(transport);
+
