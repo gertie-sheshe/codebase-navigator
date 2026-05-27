@@ -51,7 +51,7 @@ PROJECT_ROOT=/path/to/your/project npm run inspect
 npm run inspect -- --root /path/to/your/project
 ```
 
-This opens a browser UI where you can call every tool and read resources directly — no Claude Desktop needed.
+This opens a browser UI where you can call every tool and read resources directly.
 
 ---
 
@@ -77,9 +77,7 @@ This opens a browser UI where you can call every tool and read resources directl
 }
 ```
 
-4. Restart Claude Desktop
-5. Look for the 🔌 tools icon in the chat input — your tools will be listed there
-
+4. Restart Claude Desktop and Prompt
 ---
 
 ## Tools
@@ -130,7 +128,6 @@ src/
 docs/
 ├── PRD.md
 ├── ARCHITECTURE.md
-├── BUILD_PLAN.md
 └── TOOL_REFERENCE.md
 
 ---
